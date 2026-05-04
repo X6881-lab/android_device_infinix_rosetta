@@ -33,6 +33,9 @@
     <!-- The radius of the enrollment progress bar, in dp -->
     <integer name="config_udfpsEnrollProgressBar" translatable="false">100</integer>
 
+    <!-- Uses the legacy UDFPS enrollment UI with side text instead of a footer button. -->
+    <bool name="config_useLegacyUdfpsUi">true</bool>
+
     <!-- The fraction of the sensor location -->
     <item name="fingerprint_sensor_location_fraction_y" type="fraction">29.999996%</item>
 
