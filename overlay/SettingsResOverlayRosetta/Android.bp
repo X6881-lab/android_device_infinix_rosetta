@@ -4,8 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "TetheringResOverlayArete",
-    sdk_version: "current",
-
+    name: "SettingsResOverlayRosetta",
     vendor: true,
 }

@@ -325,13 +325,13 @@ PRODUCT_PACKAGES += \
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_PACKAGES += \
-    FrameworkResOverlayArete \
-    Launcher3ResOverlayArete \
-    SettingsResOverlayArete \
-    SettingsProviderOverlayArete \
-    SystemUIResOverlayArete \
-    TetheringResOverlayArete \
-    WifiResOverlayArete
+    FrameworkResOverlayRosetta \
+    Launcher3ResOverlayRosetta \
+    SettingsResOverlayRosetta \
+    SettingsProviderOverlayRosetta \
+    SystemUIResOverlayRosetta \
+    TetheringResOverlayRosetta \
+    WifiResOverlayRosetta
 
 PRODUCT_PACKAGES += \
     NcmTetheringOverlay
@@ -561,4 +561,4 @@ PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi)
 
 # Inherit the proprietary files
-$(call inherit-product, vendor/infinix/X6882/X6882-vendor.mk)
+$(call inherit-product, vendor/infinix/X6881/X6881-vendor.mk)

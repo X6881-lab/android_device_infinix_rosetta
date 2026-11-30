@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.android.wifi.resources.overlay.arete">
+    package="com.android.wifi.resources.overlay.rosetta">
 
     <overlay
         android:isStatic="true"

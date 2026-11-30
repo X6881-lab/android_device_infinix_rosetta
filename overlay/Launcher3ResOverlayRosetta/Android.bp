@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "Launcher3ResOverlayArete",
+    name: "Launcher3ResOverlayRosetta",
     product_specific: true,
 }

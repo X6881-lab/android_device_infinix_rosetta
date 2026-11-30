@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "SettingsResOverlayArete",
+    name: "SettingsProviderOverlayRosetta",
     vendor: true,
 }

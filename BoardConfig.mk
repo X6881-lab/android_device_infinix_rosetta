@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/infinix/X6882
+DEVICE_PATH := device/infinix/X6881
 KERNEL_PATH := $(DEVICE_PATH)-kernel
 CONFIGS_PATH := $(DEVICE_PATH)/configs
 
@@ -73,7 +73,7 @@ BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
 # Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := arete
+TARGET_BOOTLOADER_BOARD_NAME := rosetta
 TARGET_NO_BOOTLOADER := true
 
 # Broken Rules
@@ -163,7 +163,7 @@ BOARD_PRODUCTIMAGE_EROFS_COMPRESS_HINTS := $(CONFIGS_PATH)/erofs_compress_hints.
 BOARD_ODMIMAGE_EROFS_COMPRESS_HINTS := $(CONFIGS_PATH)/erofs_compress_hints.txt
 
 # OTA assert
-TARGET_OTA_ASSERT_DEVICE := X6882,Infinix-X6882,arete
+TARGET_OTA_ASSERT_DEVICE := X6881,Infinix-X6881,rosetta
 
 # Platform
 TARGET_BOARD_PLATFORM := mt6789
@@ -254,4 +254,4 @@ WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 TARGET_KERNEL_SOURCE := $(KERNEL_PATH)/kernel-headers
 
 # Inherit the proprietary files
-include vendor/infinix/X6882/BoardConfigVendor.mk
+include vendor/infinix/X6881/BoardConfigVendor.mk
