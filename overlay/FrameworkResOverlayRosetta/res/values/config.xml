@@ -377,22 +377,36 @@
          in hardware. -->
     <bool name="config_setColorTransformAccelerated">true</bool>
 
-     <!-- An array of arrays of side fingerprint sensor properties relative to each display.
-     Note: this value is temporary and is expected to be queried directly
-     from the HAL in the future. -->
-     <array name="config_sfps_sensor_props" translatable="false">
-          <item>@array/config_sfps_sensor_props_0</item>
-     </array>
+    <!-- The properties of a UDFPS sensor in pixels, in the order listed below: -->
+    <integer-array name="config_udfps_sensor_props" translatable="false" >
+     <!--
+        <item>sensorLocationX</item>
+        <item>sensorLocationY</item>
+        <item>sensorRadius</item>
+     -->
+        <item>540</item>
+        <item>2172</item>
+        <item>95</item>
+     </integer-array>
 
-     <array name="config_sfps_sensor_props_0" translatable="false">
-          <item>local:0</item>     <!-- displayId -->
-          <item>1080</item> <!-- sensorLocationX -->
-          <item>1050</item>  <!-- sensorLocationY -->
-          <item>100</item>  <!-- sensorRadius -->
-     </array>
+     <!-- How long it takes for the HW to start illuminating after the illumination is requested. -->
+     <integer name="config_udfps_illumination_transition_ms">0</integer>
+
+     <!-- Allow automatic adjusting of the screen brightness while dozing in low power state. -->
+     <bool name="config_allowAutoBrightnessWhileDozing">false</bool>
+
+     <!-- Whether to enable fp unlock when screen turns off on udfps devices -->
+     <bool name="config_screen_off_udfps_enabled">true</bool>
+
+     <!-- Default value for fp screen off unlock toggle, it only works for the devices that support
+          fp screen off unlock-->
+     <bool name="config_screen_off_udfps_default_on">true</bool>
 
      <!-- Whether device supports double tap to wake -->
      <bool name="config_supportDoubleTapWake">true</bool>
+
+     <!-- Type of the udfps long press sensor. Empty if long press is not supported. -->
+     <string name="config_dozeUdfpsLongPressSensorType" translatable="false">org.lineageos.sensor.udfps</string>
 
      <!-- Enable Zram writeback feature to allow unused pages in zram be written to flash. -->
      <bool name="config_zramWriteback">true</bool>
