@@ -1,16 +1,68 @@
-name: Build ROM
+name: Build LineageOS 24 Android 17
 
 on:
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-16vcpu-ubuntu-2404
+    timeout-minutes: 360
+
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check workspace files
+      - name: Install Dependencies
         run: |
-          ls -la
-          ls -la .github/workflows || true
+          sudo apt-get update
+          sudo apt-get install -y bc bison build-essential ccache curl flex g++-multilib gcc-multilib git git-lfs gnupg gperf imagemagick lib32readline-dev lib32z1-dev libelf-dev liblz4-tool libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools xsltproc zip zlib1g-dev python3 python-is-python3
+
+      - name: Setup Git & Repo
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+          mkdir -p ~/bin
+          curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+          chmod a+x ~/bin/repo
+          export PATH=~/bin:$PATH
+
+      - name: Init LineageOS 24.0
+        run: |
+          export PATH=~/bin:$PATH
+          mkdir -p ~/android/lineage-24.0
+          cd ~/android/lineage-24.0
+          git lfs install
+          repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --depth=1
+
+      - name: Create Local Manifest
+        run: |
+          cd ~/android/lineage-24.0
+          mkdir -p .repo/local_manifests
+          cat > .repo/local_manifests/x6881.xml << 'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <manifest>
+            <project name="gutssnv/android_device_infinix_X6881" path="device/infinix/X6881" remote="github" revision="seventeen" />
+            <project name="hound-lab/vendor_infinix_X6881" path="vendor/infinix/X6881" remote="github" revision="16" />
+            <project name="hound-lab/device_infinix_X6881-kernel" path="kernel/infinix/X6881" remote="github" revision="16" />
+            <project name="rousseauuv/hardware_deadlock" path="hardware/mediatek/deadlock" remote="github" revision="seventeen" />
+          </manifest>
+          EOF
+
+      - name: Sync Source
+        run: |
+          export PATH=~/bin:$PATH
+          cd ~/android/lineage-24.0
+          repo sync -c --no-tags -j$(nproc) --force-sync --no-clone-bundle
+
+      - name: Compile ROM
+        run: |
+          cd ~/android/lineage-24.0
+          source build/envsetup.sh
+          breakfast x6881
+          mka bacon -j$(nproc)
+
+      - name: Upload ROM ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: lineage-24.0-x6881
+          path: ~/android/lineage-24.0/out/target/product/X6881/*.zip
